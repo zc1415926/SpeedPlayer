@@ -20,6 +20,9 @@ export const usePlayerStore = create((set, get) => ({
   // 播放模式
   loopMode: LOOP_MODES.OFF,
   shuffleMode: false,
+  
+  // 迷你播放器显示
+  showMiniPlayer: false,
 
   // 初始化
   init: async () => {
@@ -55,6 +58,7 @@ export const usePlayerStore = create((set, get) => ({
       if (success) {
         set({ 
           currentTrack: track,
+          showMiniPlayer: true,
           isLoading: false 
         });
         await storageService.saveLastPlayed(track);
@@ -201,6 +205,11 @@ export const usePlayerStore = create((set, get) => ({
     set({ queue, currentIndex: startIndex });
   },
 
+  // 隐藏迷你播放器
+  hideMiniPlayer: () => {
+    set({ showMiniPlayer: false });
+  },
+
   // 清理
   cleanup: async () => {
     await audioService.cleanup();
@@ -211,6 +220,7 @@ export const usePlayerStore = create((set, get) => ({
       isPlaying: false,
       progress: 0,
       duration: 0,
+      showMiniPlayer: false,
     });
   },
 }));

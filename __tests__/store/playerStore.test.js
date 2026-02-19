@@ -49,6 +49,7 @@ describe('playerStore', () => {
       duration: 0,
       loopMode: LOOP_MODES.OFF,
       shuffleMode: false,
+      showMiniPlayer: false,
     });
   });
 
@@ -65,6 +66,7 @@ describe('playerStore', () => {
       expect(state.volume).toBe(1.0);
       expect(state.loopMode).toBe(LOOP_MODES.OFF);
       expect(state.shuffleMode).toBe(false);
+      expect(state.showMiniPlayer).toBe(false);
     });
   });
 
@@ -138,4 +140,14 @@ describe('playerStore', () => {
     });
   });
 
+  describe('hideMiniPlayer', () => {
+    it('应该隐藏迷你播放器', () => {
+      const { hideMiniPlayer } = usePlayerStore.getState();
+      
+      usePlayerStore.setState({ showMiniPlayer: true });
+      hideMiniPlayer();
+      
+      expect(usePlayerStore.getState().showMiniPlayer).toBe(false);
+    });
+  });
 });
