@@ -37,6 +37,16 @@ export const usePlayerStore = create((set, get) => ({
       }
     });
     
+    // 设置歌曲切换回调（用于播放完成自动切歌时更新 store 状态）
+    audioService.setTrackChangeCallback((track, index) => {
+      console.log('Track changed callback:', track?.title || track?.filename, 'index:', index);
+      set({
+        currentTrack: track,
+        currentIndex: index,
+      });
+      storageService.saveLastPlayed(track);
+    });
+    
     // 加载上次播放的歌曲
     const lastPlayed = await storageService.getLastPlayed();
     if (lastPlayed) {

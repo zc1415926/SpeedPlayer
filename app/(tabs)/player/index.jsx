@@ -110,21 +110,31 @@ export default function PlayerScreen() {
 
         {/* 播放模式控制 */}
         <View style={styles.modeControls}>
-          <IconButton
-            icon={getLoopIcon()}
-            size={24}
-            iconColor={loopMode !== LOOP_MODES.OFF ? '#6366F1' : '#6B7280'}
-            onPress={toggleLoopMode}
-          />
+          <View style={styles.modeButtonContainer}>
+            <IconButton
+              icon={getLoopIcon()}
+              size={24}
+              iconColor={loopMode !== LOOP_MODES.OFF ? '#6366F1' : '#6B7280'}
+              onPress={toggleLoopMode}
+            />
+            <Text style={[styles.modeLabel, loopMode !== LOOP_MODES.OFF && styles.modeLabelActive]}>
+              {loopMode === LOOP_MODES.ONE ? '单曲循环' : loopMode === LOOP_MODES.ALL ? '列表循环' : '顺序播放'}
+            </Text>
+          </View>
           <Text style={styles.queueInfo}>
             {currentIndex + 1} / {queue.length}
           </Text>
-          <IconButton
-            icon="shuffle"
-            size={24}
-            iconColor={shuffleMode ? '#6366F1' : '#6B7280'}
-            onPress={toggleShuffleMode}
-          />
+          <View style={styles.modeButtonContainer}>
+            <IconButton
+              icon="shuffle"
+              size={24}
+              iconColor={shuffleMode ? '#6366F1' : '#6B7280'}
+              onPress={toggleShuffleMode}
+            />
+            <Text style={[styles.modeLabel, shuffleMode && styles.modeLabelActive]}>
+              {shuffleMode ? '随机播放' : '顺序播放'}
+            </Text>
+          </View>
         </View>
 
         {/* 变速控制 - 核心功能 */}
@@ -171,8 +181,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 48,
+    paddingHorizontal: 32,
     marginBottom: 24,
+  },
+  modeButtonContainer: {
+    alignItems: 'center',
+    minWidth: 60,
+  },
+  modeLabel: {
+    fontSize: 10,
+    color: '#6B7280',
+    marginTop: -4,
+  },
+  modeLabelActive: {
+    color: '#6366F1',
+    fontWeight: '500',
   },
   queueInfo: {
     fontSize: 14,

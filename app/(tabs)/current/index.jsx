@@ -55,7 +55,16 @@ export default function CurrentPlaylistScreen() {
   const currentPlaylist = getCurrentPlaylist();
 
   const handlePlayTrack = (track, index) => {
-    loadTrack(track, currentPlaylist?.audioFiles || queue, index);
+    // 确保使用当前播放列表的歌曲，而不是旧的 queue
+    const playlistToUse = currentPlaylist || (id ? playlists.find(p => p.id === id) : null);
+    const songs = playlistToUse?.audioFiles;
+    
+    if (!songs || songs.length === 0) {
+      console.warn('没有可用的歌曲列表');
+      return;
+    }
+    
+    loadTrack(track, songs, index);
   };
 
   const handleRemoveTrack = (track) => {
