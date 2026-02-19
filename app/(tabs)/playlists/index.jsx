@@ -20,16 +20,44 @@ import { useLibraryStore } from '../../../store/libraryStore';
 export default function PlaylistsScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { playlists, createPlaylist, deletePlaylist, pickAudioFiles, addFilesToPlaylist } = useLibraryStore();
+  const { playlists, createPlaylist, deletePlaylist, renamePlaylist, pickAudioFiles, addFilesToPlaylist } = useLibraryStore();
   
   const [visible, setVisible] = useState(false);
   const [playlistName, setPlaylistName] = useState('');
   const [menuVisible, setMenuVisible] = useState(false);
+  
+  // 重命名相关状态
+  const [renameDialogVisible, setRenameDialogVisible] = useState(false);
+  const [renamePlaylistId, setRenamePlaylistId] = useState(null);
+  const [renameValue, setRenameValue] = useState('');
+  
+  // 播放列表选项菜单
+  const [playlistMenuVisible, setPlaylistMenuVisible] = useState(null);
 
   const showDialog = () => setVisible(true);
   const hideDialog = () => {
     setVisible(false);
     setPlaylistName('');
+  };
+  
+  const showRenameDialog = (playlist) => {
+    setRenamePlaylistId(playlist.id);
+    setRenameValue(playlist.name);
+    setRenameDialogVisible(true);
+    setPlaylistMenuVisible(null);
+  };
+  
+  const hideRenameDialog = () => {
+    setRenameDialogVisible(false);
+    setRenamePlaylistId(null);
+    setRenameValue('');
+  };
+  
+  const handleRename = async () => {
+    if (renameValue.trim() && renamePlaylistId) {
+      await renamePlaylist(renamePlaylistId, renameValue.trim());
+      hideRenameDialog();
+    }
   };
 
   // 创建空播放列表
@@ -129,12 +157,33 @@ export default function PlaylistsScreen() {
               {item.audioFiles.length} 首歌曲
             </Text>
           </View>
-          <IconButton
-            icon="delete-outline"
-            size={20}
-            iconColor="#9CA3AF"
-            onPress={() => handleDeletePlaylist(item)}
-          />
+          <Menu
+            visible={playlistMenuVisible === item.id}
+            onDismiss={() => setPlaylistMenuVisible(null)}
+            anchor={
+              <IconButton
+                icon="dots-vertical"
+                size={20}
+                iconColor="#9CA3AF"
+                onPress={() => setPlaylistMenuVisible(item.id)}
+              />
+            }
+          >
+            <Menu.Item
+              onPress={() => showRenameDialog(item)}
+              title="重命名"
+              leadingIcon="pencil"
+            />
+            <Menu.Item
+              onPress={() => {
+                setPlaylistMenuVisible(null);
+                handleDeletePlaylist(item);
+              }}
+              title="删除"
+              leadingIcon="delete"
+              titleStyle={{ color: '#EF4444' }}
+            />
+          </Menu>
         </>
       </TouchableRipple>
     </Surface>
@@ -224,6 +273,29 @@ export default function PlaylistsScreen() {
               disabled={!playlistName.trim()}
             >
               创建并添加
+            </Button>
+          </Dialog.Actions>
+        </Dialog>
+
+        <Dialog visible={renameDialogVisible} onDismiss={hideRenameDialog}>
+          <Dialog.Title>重命名播放列表</Dialog.Title>
+          <Dialog.Content>
+            <TextInput
+              label="新名称"
+              value={renameValue}
+              onChangeText={setRenameValue}
+              mode="outlined"
+              autoFocus
+            />
+          </Dialog.Content>
+          <Dialog.Actions>
+            <Button onPress={hideRenameDialog}>取消</Button>
+            <Button 
+              onPress={handleRename} 
+              mode="contained"
+              disabled={!renameValue.trim()}
+            >
+              确定
             </Button>
           </Dialog.Actions>
         </Dialog>
