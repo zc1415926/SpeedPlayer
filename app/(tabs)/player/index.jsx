@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePlayerStore } from '../../../store/playerStore';
 import PlayerProgressBar from '../../../components/player/ProgressBar';
 import SpeedControl from '../../../components/player/SpeedControl';
-import VolumeControl from '../../../components/player/VolumeControl';
 import { formatDuration } from '../../../utils/timeFormat';
 import { LOOP_MODES } from '../../../constants/config';
 
@@ -130,9 +129,6 @@ export default function PlayerScreen() {
 
         {/* 变速控制 - 核心功能 */}
         <SpeedControl />
-
-        {/* 音量控制 */}
-        <VolumeControl />
       </ScrollView>
     </View>
   );

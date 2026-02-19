@@ -222,33 +222,13 @@ export default function PlaylistsScreen() {
         />
       )}
 
-      <Menu
-        visible={menuVisible}
-        onDismiss={() => setMenuVisible(false)}
-        anchor={
-          <FAB
-            icon="plus"
-            label="新建"
-            onPress={() => setMenuVisible(true)}
-            style={[styles.fab, { bottom: 16 + insets.bottom }]}
-            color="#FFFFFF"
-          />
-        }
-      >
-        <Menu.Item
-          onPress={() => {
-            setMenuVisible(false);
-            showDialog();
-          }}
-          title="创建空播放列表"
-          leadingIcon="playlist-plus"
-        />
-        <Menu.Item
-          onPress={handleQuickCreate}
-          title="创建并添加歌曲"
-          leadingIcon="file-plus"
-        />
-      </Menu>
+      <FAB
+        icon="plus"
+        label="新建"
+        onPress={showDialog}
+        style={[styles.fab, { bottom: 16 + insets.bottom }]}
+        color="#FFFFFF"
+      />
 
       <Portal>
         <Dialog visible={visible} onDismiss={hideDialog}>
