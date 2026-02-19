@@ -53,13 +53,14 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="playlists/detail"
+        name="current/index"
         options={{
-          href: null,
+          title: '列表详情',
+          href: '/current',
           tabBarIcon: ({ color, size }) => (
             <IconButton icon="playlist-play" size={size} iconColor={color} />
           ),
-          tabBarButtonTestID: 'playlist-detail-tab',
+          headerTitle: '列表详情',
         }}
       />
       <Tabs.Screen
