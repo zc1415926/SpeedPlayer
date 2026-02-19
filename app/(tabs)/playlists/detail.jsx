@@ -14,9 +14,9 @@ import {
 } from 'react-native-paper';
 import { useLocalSearchParams, useRouter, useNavigation } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useLibraryStore } from '../../store/libraryStore';
-import { usePlayerStore } from '../../store/playerStore';
-import AudioListItem from '../../components/common/AudioListItem';
+import { useLibraryStore } from '../../../store/libraryStore';
+import { usePlayerStore } from '../../../store/playerStore';
+import AudioListItem from '../../../components/common/AudioListItem';
 
 export default function PlaylistDetailScreen() {
   const { id } = useLocalSearchParams();

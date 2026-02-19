@@ -50,14 +50,6 @@ export default function RootLayout() {
         <StatusBar style="dark" />
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen 
-            name="playlist-detail" 
-            options={{
-              presentation: 'card',
-              headerShown: true,
-              headerTitle: '播放列表详情',
-            }}
-          />
         </Stack>
       </PaperProvider>
     </SafeAreaProvider>

@@ -60,7 +60,7 @@ export default function PlaylistsScreen() {
       
       // 跳转到播放列表详情
       router.push({
-        pathname: '/playlist-detail',
+        pathname: '/playlists/detail',
         params: { id: newPlaylist.id }
       });
     } catch (error) {
@@ -86,7 +86,7 @@ export default function PlaylistsScreen() {
         await addFilesToPlaylist(newPlaylist.id, audioFiles);
         
         router.push({
-          pathname: '/playlist-detail',
+          pathname: '/playlists/detail',
           params: { id: newPlaylist.id }
         });
       }
@@ -114,7 +114,7 @@ export default function PlaylistsScreen() {
     <Surface style={styles.playlistItem} elevation={1}>
       <TouchableRipple
         onPress={() => router.push({
-          pathname: '/playlist-detail',
+          pathname: '/playlists/detail',
           params: { id: item.id }
         })}
         style={styles.playlistContent}
