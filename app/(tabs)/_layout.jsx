@@ -53,6 +53,16 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="playlists/detail"
+        options={{
+          href: null,
+          tabBarIcon: ({ color, size }) => (
+            <IconButton icon="playlist-play" size={size} iconColor={color} />
+          ),
+          tabBarButtonTestID: 'playlist-detail-tab',
+        }}
+      />
+      <Tabs.Screen
         name="player/index"
         options={{
           title: '正在播放',

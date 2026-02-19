@@ -47,11 +47,13 @@ export default function PlaylistDetailScreen() {
   useEffect(() => {
     if (playlist) {
       navigation.setOptions({
-        title: playlist.name,
+        headerTitle: playlist.name,
+        tabBarLabel: '列表详情',
       });
     } else {
       navigation.setOptions({
-        title: '播放列表详情',
+        headerTitle: '播放列表详情',
+        tabBarLabel: '列表详情',
       });
     }
   }, [playlist, navigation]);
