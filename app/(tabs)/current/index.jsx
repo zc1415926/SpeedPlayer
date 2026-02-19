@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, FlatList, Alert, Text } from 'react-native';
 import { 
   IconButton, 
@@ -6,7 +6,7 @@ import {
   Card,
   Divider,
 } from 'react-native-paper';
-import { useRouter, useNavigation } from 'expo-router';
+import { useRouter, useNavigation, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLibraryStore } from '../../../store/libraryStore';
 import { usePlayerStore } from '../../../store/playerStore';
@@ -16,6 +16,7 @@ export default function CurrentPlaylistScreen() {
   const router = useRouter();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
+  const { id } = useLocalSearchParams();
   
   const { 
     getPlaylist, 
@@ -38,15 +39,20 @@ export default function CurrentPlaylistScreen() {
     });
   }, [navigation]);
 
-  // 找到当前歌曲所在的播放列表
-  const findCurrentPlaylist = () => {
+  // 获取当前播放列表
+  const getCurrentPlaylist = () => {
+    if (id) {
+      // 如果有指定ID，返回该播放列表
+      return getPlaylist(id);
+    }
+    // 否则找当前歌曲所在的播放列表
     if (!currentTrack) return null;
     return playlists.find(p => 
       p.audioFiles.some(song => song.id === currentTrack.id)
     );
   };
 
-  const currentPlaylist = findCurrentPlaylist();
+  const currentPlaylist = getCurrentPlaylist();
 
   const handlePlayTrack = (track, index) => {
     loadTrack(track, currentPlaylist?.audioFiles || queue, index);

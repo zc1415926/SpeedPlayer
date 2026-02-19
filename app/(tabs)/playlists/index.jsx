@@ -58,11 +58,8 @@ export default function PlaylistsScreen() {
         );
       }
       
-      // 跳转到播放列表详情
-      router.push({
-        pathname: '/playlists/detail',
-        params: { id: newPlaylist.id }
-      });
+      // 跳转到列表详情标签页
+      router.push('/current');
     } catch (error) {
       console.error('创建失败:', error);
       Alert.alert('创建失败', error.message || '无法创建播放列表');
@@ -85,10 +82,7 @@ export default function PlaylistsScreen() {
         const newPlaylist = await createPlaylist(`播放列表 ${timestamp}`);
         await addFilesToPlaylist(newPlaylist.id, audioFiles);
         
-        router.push({
-          pathname: '/playlists/detail',
-          params: { id: newPlaylist.id }
-        });
+        router.push('/current');
       }
     } catch (error) {
       console.error('快速创建失败:', error);
@@ -114,7 +108,7 @@ export default function PlaylistsScreen() {
     <Surface style={styles.playlistItem} elevation={1}>
       <TouchableRipple
         onPress={() => router.push({
-          pathname: '/playlists/detail',
+          pathname: '/current',
           params: { id: item.id }
         })}
         style={styles.playlistContent}
